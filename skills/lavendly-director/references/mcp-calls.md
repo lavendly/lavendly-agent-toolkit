@@ -17,6 +17,31 @@ the real ids from `get_workflow`.
 
 `get_status` and `get_ledger`, once per session, both free.
 
+## `plan_video`: the plan before anything is made
+
+```json
+{
+  "brief": "<the request exactly as the user wrote it>",
+  "references": [{ "url": "<hero image url>", "role": "product", "name": "the thermos" }]
+}
+```
+
+Free; nothing is created or charged. Optional: `duration`, `scenes`,
+`aspect`, `model`, `skill`, `platform`, `audience`, `budget_credits`, and
+`answered` (the ids of questions the user has answered). The reply carries
+`decision` and a `say` line:
+
+- ask: put its `questions` (at most three) to the user, then plan again.
+- confirm: state the plan and the price, wait for a yes.
+- go: state the plan in a line or two and carry on.
+
+It also carries the type and skill it read, the format, one beat per scene
+(a purpose and a length, not a prompt: you write the shots), the model and
+why, the cost, and `create_workflow_args` to pass on with your shots. With
+`workflow_id` it plans a change to that film instead and names only the
+scenes to touch. `list_models` shows every model with what it is for when a
+scene needs a different one.
+
 ## `list_assets`: media already in Lavendly
 
 When the user says the file is already in Lavendly (their library, an

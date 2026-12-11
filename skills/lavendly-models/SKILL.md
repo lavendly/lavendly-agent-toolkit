@@ -40,7 +40,7 @@ Lavendly MCP path cannot do.
 
 | Step | Call | Purpose |
 |---|---|---|
-| 1 | `get_status`, `get_ledger` | Readiness, balance |
+| 1 | `get_status`, `get_ledger`, `list_models` | Readiness, balance, every model with what it is for and its price on this plan |
 | 2 | write | The needs line: references, sound, dialogue, aspect, shot lengths, look, budget |
 | 3 | write | Route with the table below: one video model for the workflow, one image approach for opening frames |
 | 4 | write | Durations from the model's exact list; block maths; the film's credits before any call |

@@ -27,6 +27,13 @@ Added:
   Films over 30 s may get sparing mid-video re-hooks (`purpose` "rehook:
   <ids>", one a minute at most, three per film), each an entertaining
   story moment, never a trick on top; eval scenario 73.
+- `lavendly-director`, `lavendly-cost-aware` and `lavendly-models` follow
+  the plan-first tools (lavendly/lavendlyai#921): `plan_video` before
+  anything is made (it answers ask, confirm or go and hands back the
+  arguments for `create_workflow`), `list_models` for what each model is
+  for, the `approval_required` refusal on a spend that needs a yes, and
+  `delivery.ready` on the film's `quality_check` before a film is presented
+  as finished.
 - `lavendly-ads` gains the animal skit recipe: a funny pet video where
   animals act like people without words, a bad habit is caught with a
   whistle and a pointed paw, and the real product, in the same room in
