@@ -31,13 +31,19 @@ Free; nothing is created or charged. Optional: `duration`, `scenes`,
 `answered` (the ids of questions the user has answered). The reply carries
 `decision` and a `say` line:
 
-- ask: put its `questions` (at most three) to the user, then plan again.
+- ask: put its `questions` (at most three) to the user, then plan again. One
+  of them can be where the video should go: pass the project they pick as
+  `project_name` (one of theirs, or a name for a new one).
 - confirm: state the plan and the price, wait for a yes.
 - go: state the plan in a line or two and carry on.
 
 It also carries the type and skill it read, the format, one beat per scene
 (a purpose and a length, not a prompt: you write the shots), the model and
-why, the cost, and `create_workflow_args` to pass on with your shots. With
+why, the cost, and `create_workflow_args` to pass on with your shots. Those
+arguments carry the project the film is filed under (never a catch-all), a
+real title, numbered scene names ("01 Hook": keep the number, name the scene
+for what happens) and, from 8 scenes, sequences that group the scenes into
+acts. A placeholder in angle brackets left in a name or a scene is refused. With
 `workflow_id` it plans a change to that film instead and names only the
 scenes to touch. `list_models` shows every model with what it is for when a
 scene needs a different one.

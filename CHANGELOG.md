@@ -33,7 +33,9 @@ Added:
   arguments for `create_workflow`), `list_models` for what each model is
   for, the `approval_required` refusal on a spend that needs a yes, and
   `delivery.ready` on the film's `quality_check` before a film is presented
-  as finished.
+  as finished. The plan also says where the video is filed (it asks when the
+  person has projects to choose from), and hands over a real title, numbered
+  scene names and sequences for a long film.
 - `lavendly-ads` gains the animal skit recipe: a funny pet video where
   animals act like people without words, a bad habit is caught with a
   whistle and a pointed paw, and the real product, in the same room in
