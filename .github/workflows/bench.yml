@@ -1,0 +1,25 @@
+name: Agent benchmark
+
+# Runs every brief in evals/bench/briefs.json through a real agent with the
+# skills and the hosted MCP (tools that spend no credits only), then fails on
+# a regression against evals/bench/baseline.json. Needs the repo secrets
+# ANTHROPIC_API_KEY and LAVENDLY_API_KEY; without them it skips.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['skills/**', 'evals/bench/**']
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node evals/bench/run.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LAVENDLY_API_KEY: ${{ secrets.LAVENDLY_API_KEY }}
