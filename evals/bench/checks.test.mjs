@@ -28,10 +28,13 @@ const camFirst = structuredClone(film);
 camFirst.nodes[1].data.direction.action = '';
 assert.equal(checkFilm(brief, run, camFirst).every_scene_has_action, false, 'a dropped action fails');
 
-const noRehook = structuredClone(film);
-noRehook.nodes[1].data.purpose = 'bridge: second crack';
-assert.equal(checkFilm(brief, run, noRehook).rehook_placed, false, 'a 30 s film without a re-hook fails');
-assert.equal('rehook_placed' in checkFilm({ ...brief, seconds: 15 }, run, film), false, 'short films are not asked for one');
+const tooMany = structuredClone(film);
+tooMany.nodes[5].data.purpose = 'rehook: pattern-interrupt';
+assert.equal(checkFilm(brief, run, tooMany).rehooks_sparing, false, 'a re-hook in the last scene of a 30 s film fails');
+assert.equal(checkFilm({ ...brief, seconds: 20 }, run, film).rehooks_sparing, false, 'a re-hook in a 20 s film fails');
+const none = structuredClone(film);
+none.nodes[1].data.purpose = 'bridge: second crack';
+assert.equal(checkFilm(brief, run, none).rehooks_sparing, true, 'no re-hook is fine');
 
 const mcp = { ...film, project: { name: 'MCP' } };
 assert.equal(checkFilm(brief, run, mcp).named_project, false, 'the catch-all project fails');
