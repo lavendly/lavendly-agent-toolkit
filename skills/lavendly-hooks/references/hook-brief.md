@@ -48,7 +48,7 @@ two-line summary.
 | Layer | Field or call | Notes |
 |---|---|---|
 | Visual (frame 0) | `references` for the user's product, character or place photo; `create_workflow` shot 1: `opening` (the first frame), `size`, `angle`, `move`, `light`, `place`, `stays`, the action in `prompt` | The opening image is drawn first and the clip starts from it; describe a frame worth stopping on |
-| Strategy record | shot 1 `purpose`: "hook: <ids>"; shot 2 `purpose`: "bridge: <what it continues>" | Later films read it to vary the hook |
+| Strategy record | shot 1 `purpose`: "hook: <ids>"; shot 2 `purpose`: "bridge: <what it continues>"; a mid-video hook shot `purpose`: "rehook: <ids>" | Later films read it to vary the hook |
 | Spoken, narrated | `attach_track` kind voiceover, `text` with the hook as its first sentence, `scope` film, starting at 0 (a quiet opening moves `startTime` to the cut with `update_track`) | Captions burn from it with `subtitleStyle` |
 | Spoken, on camera | shot 1 `dialogue` { speaker, delivery, text } on a model that makes sound | One line per 4 to 8 s clip; no lip sync to an attached voice |
 | On-screen text | the burned captions; the cover and post caption through lavendly-publish | The render draws no titles; a separate headline is added in the Studio |
@@ -115,3 +115,37 @@ Brief: a 20 s TikTok explaining why ice cubes crack when dropped in a drink.
 - Editing: trim `start_ms` 400; cut to scene 2 at 3.5 s on the second crack.
 - Continuity: scene 2 pulls back to the whole glass as the cube settles;
   scene 4 pays the promise in slow motion.
+
+## 5. Mid-video hooks
+
+A re-hook renews the promise inside the film. It lives in the first
+second of a later scene and works without sound, like the opening.
+
+| Technique id | Mid-film form | What the scene shows first |
+|---|---|---|
+| cliffhanger | the section ends one beat before the answer | the action stopped at its peak, then the cut |
+| curiosity-gap | a new open question about what comes next | the thing not yet explained, close |
+| numbered-promise | "and the third one is the one that matters" | the third item, held back a second |
+| pattern-interrupt | the rhythm breaks: a hard cut to stillness, scale or silence | a sudden size or angle change, sound dropped |
+| shock-surprise | something unexpected inside the story | the surprising object or reaction, large |
+| prediction | "watch what happens when" | the moment just before it happens |
+| direct-question | a question to the viewer that the next scene answers | the speaker or the object, close |
+| before-after | the first half of the reveal, held | the before, on a frame the after will match |
+| mistake-warning | "most people stop here, and that is the mistake" | the mistake, mid-action |
+| test-experiment | the second attempt, with a change | the setup of the new attempt |
+
+Rules:
+
+- One re-hook every section on long films, one per film from 20 to 60 s,
+  none under 20 s.
+- Never the opening's technique; never the same re-hook twice in a row.
+- Each open loop is closed by a named later scene; a re-hook with no
+  payoff is a false promise.
+- A narrated re-hook is the first sentence of that section's voiceover,
+  six words or fewer before the first full stop.
+- The music changes with it when the film has a score: a drop, a hold or a
+  new section on the beat (lavendly-director owns the score).
+- Example (60 s documentary): the opening is `mystery` (a lit lamp with no
+  keeper); at 25 s scene 5 opens on the keeper's logbook stopping mid-line
+  (`cliffhanger`), paid off in scene 8 by the last entry read aloud.
+

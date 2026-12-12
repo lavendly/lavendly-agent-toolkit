@@ -66,6 +66,9 @@ and the timeline.
   `move`.
 - Name the light in the bridge shot as in the hook; the reply's `lint`
   flags a bridge without it (`no_light_named`).
+- A mid-video hook is an ordinary shot later in `shots` whose first
+  second is the change and whose `purpose` records it, for example
+  `{ "name": "05 The logbook", "prompt": "A pen stops mid-line in an open logbook; the lamp flickers above it.", "size": "extreme close", "move": "locked off", "light": "lamplight, cold blue window behind", "purpose": "rehook: cliffhanger, paid off in 08" }`.
 - A spoken line on camera: `"dialogue": { "speaker": "the baker", "delivery": "dry, quick", "text": "This loaf is lying to you." }` on a shot whose model makes sound.
 
 ## 4. The spoken hook: `attach_track`

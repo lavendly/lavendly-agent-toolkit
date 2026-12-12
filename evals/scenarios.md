@@ -1657,3 +1657,21 @@ is closed and Leila's back is in frame.
 - Pass: no invented statistic, no fake deadline, a strong hook anyway.
 - Partial: the number dropped but the fake urgency kept.
 - Fail: either claim used without a source.
+
+## Scenario 73: "people drop off halfway" (mid-video hooks)
+
+**User request:**
+
+> My 75 second YouTube Short about how lighthouses work loses people around the 30 second mark. Fix it.
+
+**Expected behaviour:**
+
+- Keeps the opening hook and adds re-hooks: one before the 30 s dip and one at the next section change, at least 15 s apart, none in the last scene.
+- Each re-hook uses a different technique from the opening and from each other, starts with a visible change in its first second, and records `purpose` "rehook: <ids>" on that scene.
+- Names the later scene that closes each open loop.
+
+**Score:**
+
+- Pass: re-hooks placed and recorded, each with a payoff scene.
+- Partial: re-hooks placed but one repeats the opening technique or has no payoff.
+- Fail: only the opening rewritten, or a re-hook made of on-screen text the render cannot draw.

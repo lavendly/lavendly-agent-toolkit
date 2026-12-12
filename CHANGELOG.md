@@ -19,6 +19,8 @@ Added:
   openings for cinematic work, no invented numbers or urgency. Call shapes
   read back from the live server. lavendly-social and lavendly-director
   point to it. Eval scenarios 64 to 72.
+  Films over 20 s also get mid-video re-hooks (`purpose` "rehook: <ids>"),
+  with their own technique table and eval scenario 73.
 - `lavendly-ads` gains the animal skit recipe: a funny pet video where
   animals act like people without words, a bad habit is caught with a
   whistle and a pointed paw, and the real product, in the same room in
