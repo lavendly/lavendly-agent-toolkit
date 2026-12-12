@@ -136,8 +136,13 @@ second of a later scene and works without sound, like the opening.
 
 Rules:
 
-- One re-hook every section on long films, one per film from 20 to 60 s,
-  none under 20 s.
+- Sparing: none under 30 s, at most one from 30 to 90 s, at most one a
+  minute and three in total on longer films. If in doubt, leave it out.
+- Entertaining first: the re-hook is the best moment of its section (a
+  turn, a reveal, a laugh, a beautiful image), drawn from the film's own
+  story. A viewer should enjoy it even without knowing it is a hook.
+- No meta lines ("wait for it", "stay till the end", "you won't believe"),
+  no countdowns, no effects added only to grab attention.
 - Never the opening's technique; never the same re-hook twice in a row.
 - Each open loop is closed by a named later scene; a re-hook with no
   payoff is a false promise.

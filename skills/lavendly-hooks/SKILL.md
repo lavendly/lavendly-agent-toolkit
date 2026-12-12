@@ -3,7 +3,7 @@ name: lavendly-hooks
 version: 0.2.0
 priority: normal
 description: |
-  Video Hook Architect: decides how any Lavendly video earns attention in its opening seconds. Classifies the video, picks one or two of 37 hook techniques, weighs three directions, writes the winner into scene 1 and the cut into scene 2, and places mid-film re-hooks, through `create_workflow`.
+  Video Hook Architect: decides how any Lavendly video earns attention in its opening seconds. Classifies the video, picks one or two of 37 hook techniques, weighs three directions, writes the winner into scene 1 and the cut into scene 2, and adds sparing mid-film re-hooks, through `create_workflow`.
   Use when: "make it hook", "a better opening", "people scroll past", "fix the first three seconds", "what hook should this use", "rewrite my intro", "hook ideas", "people drop off mid-video", and before scene 1 of any film another skill plans.
   Chain: runs at the plan step of lavendly-director (after `plan_video`, before `create_workflow`); genre skills (social, ads, explainer, cinematic and the rest) supply the body of the film; lavendly-cost-aware wins every spend decision; lavendly-review checks the hook after generation.
   NOT for: the full film plan (lavendly-director), posting and the post caption (lavendly-publish), invented statistics, results, testimonials or urgency, copying a specific creator's opening.
@@ -144,20 +144,24 @@ on the cut, not at 0.0 s: attach it, then move its `startTime` with
 
 ### Mid-video hooks
 
-Attention drops again in the middle, not only at the start. Films over
-about 20 s get re-hooks: a scene whose first second renews the promise
-before a dip. How many and where:
+Attention drops again in the middle, not only at the start. A re-hook
+keeps the viewer for the next seconds and the next minute, but only when
+it is part of the entertainment: a turn in the story, a reveal, a laugh,
+a setup the viewer wants to see paid off. It is never a trick laid on
+top. Restraint first:
 
-- Under 20 s: none; the opening carries it.
-- 20 to 60 s: one, just before the midpoint or the slowest stretch.
-- Over 60 s: one at each section change, never closer than 15 s apart.
-- Never in the last scene, except a loop back to the opening image.
+- Under 30 s: none; the opening carries it.
+- 30 to 90 s: at most one, just before the slowest stretch.
+- Longer: at most one a minute, three in any film, never two in a row.
+- None where the story already pulls the viewer on; none in the last
+  scene, except a loop back to the opening image.
 
-A re-hook is a visible change (new size, angle, motion or a sound drop)
-plus an open loop the film closes later. It uses a different technique
-from the opening; the techniques that work mid-film, and how each looks,
-are in [references/hook-brief.md](references/hook-brief.md) section 5.
-Every open loop it starts is paid off by a named later scene.
+Make it a moment the viewer enjoys: built from the film's own subject,
+characters and sound, with a visible change in its first second and an
+open loop a named later scene closes. No "wait for it", no "stay till the
+end", no countdown. Fewer, better re-hooks beat many. Mid-film techniques
+and how each looks: [references/hook-brief.md](references/hook-brief.md)
+section 5.
 
 ### Existing script
 
@@ -200,8 +204,9 @@ Rewrite the hook before `create_workflow` until every answer is yes:
 6. Scene 2 continues it, and a named later scene pays it off.
 7. It differs from the technique the project's last film used, unless the
    series keeps one hook format on purpose.
-8. A film over 20 s has its re-hooks placed (mid-video hooks above), each
-   with a different technique from the opening and a named payoff.
+8. A film over 30 s has at most the re-hooks it needs (mid-video hooks
+   above), each a moment worth watching on its own, with a different
+   technique from the opening and a named payoff.
 
 After generation, frame 0 of scene 1 is opened with `get_scene_frame`
 before scene 2 is paid for; a frame that fails gate 1 is fixed first.
