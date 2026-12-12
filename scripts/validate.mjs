@@ -48,6 +48,8 @@ const TOOLS = new Set([
   'list_assets',
   // sequences: a named group of scenes on the canvas (shared/mcpCatalog.mjs)
   'list_sequences', 'create_sequence', 'update_sequence', 'delete_sequence',
+  // production planner, live since lavendly/lavendlyai#921 (shared/mcpCatalog.mjs)
+  'plan_video', 'list_models',
 ]);
 
 // Field names, response keys, phases and error codes the skills may backtick.
@@ -99,6 +101,11 @@ const FIELDS = new Set([
   // list_assets response keys (lavendly/lavendlyai#743): asset thumbnail_url,
   // metadata.duration_sec; duration_seconds on a clip node set from it
   'thumbnail_url', 'duration_sec', 'duration_seconds',
+  // create_workflow reply: shot_warnings and the lint kind for a shot without a
+  // named light (shared/mcpCatalog.mjs, read back live 2026-12-12)
+  'shot_warnings', 'no_light_named',
+  // create_workflow shot field: start the shot from this picture (shared/mcpCatalog.mjs)
+  'image_url',
 ]);
 
 const failures = [];

@@ -3,7 +3,7 @@
 ## What this is
 
 A Claude Code, Cursor and Codex plugin: the Lavendly MCP connection plus
-seventeen agent skills that teach an AI coding agent how to make good films with
+eighteen agent skills that teach an AI coding agent how to make good films with
 the Lavendly MCP (https://mcp.lavendly.ai/mcp). The MCP is the tool catalog.
 A skill is the operating manual: call sequence, decision rules, stop
 conditions, taste.
@@ -26,6 +26,7 @@ lavendly-explainer     explainers, how-tos, documentary, science, news within po
 lavendly-social        short-form formats, hooks, platform specs, clips from footage
 lavendly-places        real estate, travel, food, fashion, sports, events, brand films
 lavendly-series        series bible, episode formats, recurring cast, daily runs
+lavendly-hooks         the opening: classify, pick a hook technique, write it into scenes 1 and 2
 ```
 
 Genre skills supply the field knowledge; lavendly-director stays the process

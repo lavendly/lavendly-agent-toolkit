@@ -8,6 +8,17 @@ covers every skill and manifest (see `VERSION`).
 
 Added:
 
+- `lavendly-hooks`, the Video Hook Architect: classifies any video
+  (category, goal, audience, platform, tone, format, length, message,
+  payoff), picks one or two of 37 hook techniques in six families from a
+  selection matrix, weighs three distinct directions, and writes the
+  winner into scene 1 and the bridge into scene 2 as real shot fields
+  (`opening`, size, move, light, sound, a "hook:" purpose line), the
+  spoken line from 0.0 s, the caption, the opening sound and the warm-up
+  trim. Quality gate before spend, variety across a project's films, quiet
+  openings for cinematic work, no invented numbers or urgency. Call shapes
+  read back from the live server. lavendly-social and lavendly-director
+  point to it. Eval scenarios 64 to 72.
 - `lavendly-ads` gains the animal skit recipe: a funny pet video where
   animals act like people without words, a bad habit is caught with a
   whistle and a pointed paw, and the real product, in the same room in

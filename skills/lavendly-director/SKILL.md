@@ -95,7 +95,7 @@ This skill gives the agent that judgment and the exact calls for Lavendly.
 
 - The opening earns attention the way the type needs: a hook for an ad or a
   social clip, the goal for a tutorial, the question for a documentary or an
-  explainer. The ending delivers what the card promised: payoff, call to
+  explainer. lavendly-hooks, when installed, chooses it and writes scenes 1 and 2. The ending delivers what the card promised: payoff, call to
   action, result, summary, final reveal or a chosen open ending. Between
   them each scene adds information, action or feeling; if none, it is cut.
 - Coverage serves comprehension: an establishing shot when the place

@@ -1,7 +1,7 @@
 {
   "name": "lavendly",
   "version": "0.2.0",
-  "description": "Lavendly agent toolkit: seventeen skills for every kind of video (direction, ads, cinematic, music videos, animation and 3D, motion design, explainers, social, places, series, consistent characters, model choice, budget, quality, publishing) and the Lavendly MCP connection, sign in on first use.",
+  "description": "Lavendly agent toolkit: eighteen skills for every kind of video (direction, ads, cinematic, music videos, animation and 3D, motion design, explainers, social, places, series, consistent characters, model choice, budget, quality, publishing) and the Lavendly MCP connection, sign in on first use.",
   "author": {
     "name": "Lavendly",
     "url": "https://lavendly.ai"
@@ -25,7 +25,7 @@
   "interface": {
     "displayName": "Lavendly Agent Toolkit",
     "shortDescription": "Make short AI videos with Lavendly from Codex, checked and on budget",
-    "longDescription": "The Lavendly Agent Toolkit gives Codex the Lavendly MCP (sign in on first use) and seventeen skills: a director for the process, craft skills for model choice and consistent characters, genre skills for ads, cinematic film, music videos, animation and 3D, motion design, explainers, social formats, places and lifestyle, and series, plus budget guardrails, the quality loop and publishing.",
+    "longDescription": "The Lavendly Agent Toolkit gives Codex the Lavendly MCP (sign in on first use) and eighteen skills: a director for the process, craft skills for model choice and consistent characters, genre skills for ads, cinematic film, music videos, animation and 3D, motion design, explainers, social formats, places and lifestyle, and series, plus budget guardrails, the quality loop and publishing.",
     "developerName": "Lavendly",
     "category": "Design",
     "capabilities": [
