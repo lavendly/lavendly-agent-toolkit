@@ -1,0 +1,22 @@
+[
+  { "id": "explainer-tiktok", "seconds": 25, "hook": true, "hook_any": ["curiosity-gap", "mistake-warning", "bold-claim", "direct-statement"],
+    "brief": "A 25 second TikTok explaining why a phone battery dies faster in the cold. Faceless, voiceover." },
+  { "id": "product-ad-reel", "seconds": 15, "hook": true, "hook_any": ["demonstration", "before-after", "result-first", "problem-pain"],
+    "brief": "A 15 second Instagram Reel ad for a stain remover spray. The goal is sales. Use a generic unbranded spray bottle." },
+  { "id": "b2b-linkedin", "seconds": 40, "hook": true, "hook_any": ["problem-pain", "insider-knowledge", "audience-callout", "direct-question"],
+    "brief": "A 40 second LinkedIn video, 1:1, for invoice approval software aimed at finance teams at small companies. No statistics." },
+  { "id": "quiet-documentary", "seconds": 60, "hook": true, "hook_any": ["mystery", "cliffhanger", "storytelling", "emotional-connection"],
+    "brief": "A 60 second mini documentary about the last lighthouse keepers on a rocky coast, 16:9. Slow and calm, no gimmicks." },
+  { "id": "comedy-short", "seconds": 20, "hook": true, "hook_any": ["humor", "shock-surprise", "pattern-interrupt", "pov"],
+    "brief": "A funny 20 second vertical short of a cat who behaves like the office manager." },
+  { "id": "tutorial-youtube", "seconds": 45, "hook": true, "hook_any": ["result-first", "mistake-warning", "demonstration", "how-to", "give-get"],
+    "brief": "A 45 second 16:9 how-to video on repotting a large houseplant without snapping the stem." },
+  { "id": "kids-fable", "seconds": 30, "hook": false,
+    "brief": "A 30 second animated kids fable, 16:9, about a hedgehog who learns to share an umbrella in the rain." },
+  { "id": "music-visual", "seconds": 20, "hook": false,
+    "brief": "A 20 second abstract vertical visual for an instrumental synth track: slow ink clouds in water, deep blue and copper." },
+  { "id": "property-tour", "seconds": 30, "hook": false,
+    "brief": "A 30 second 16:9 tour of a small seaside apartment with white walls, oak floors and a balcony facing the sea." },
+  { "id": "launch-teaser", "seconds": 15, "hook": true, "hook_any": ["mystery", "demonstration", "pattern-interrupt", "curiosity-gap", "before-after"],
+    "brief": "A 15 second vertical launch teaser for a new insulated steel water bottle that keeps ice for two days. No real brand names." }
+]

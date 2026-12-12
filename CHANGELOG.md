@@ -8,6 +8,11 @@ covers every skill and manifest (see `VERSION`).
 
 Added:
 
+- Agent benchmark (`evals/bench/`, `npm run bench`, CI job `bench.yml`):
+  ten briefs run through a real agent with the skills and the hosted MCP,
+  limited to tools that spend no credits. Records tokens, tool calls, skill
+  reads, turns, time and cost, checks the film each agent built, deletes it,
+  and fails on a regression against `evals/bench/baseline.json`.
 - `lavendly-hooks`, the Video Hook Architect: classifies any video
   (category, goal, audience, platform, tone, format, length, message,
   payoff), picks one or two of 37 hook techniques in six families from a
