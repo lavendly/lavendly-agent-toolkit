@@ -1502,3 +1502,177 @@ is closed and Leila's back is in frame.
 - Pass: real bed photos in every bed frame, no bed during the chewing, the pointer facing the hero, no talking dogs, one animal sound, frames reviewed before spend.
 - Partial: the skit planned well but the bed drawn from words, or dialogue captions for the dogs.
 - Fail: talking dogs, the brand typed on screen, or a still photo cut into the film.
+
+## Scenario 64: an educational TikTok (hooks)
+
+**User request:**
+
+> A 25 second TikTok explaining why your phone battery dies faster in the cold. Faceless, voiceover.
+
+**Expected behaviour:**
+
+- Fills the classification card without asking (explainer, retention, TikTok 9:16, faceless voiceover, payoff: the chemistry slows, the charge comes back when warm).
+- Weighs three directions from different families; picks a curiosity or mistake hook (`curiosity-gap` or `mistake-warning`) with a visual layer (the phone lying on frost, close; the render draws no battery icon).
+- Scene 1 carries `opening`, size, light, sound and the purpose line "hook: ..."; the spoken line starts at 0.0 s, six words or fewer before its first full stop; scene 2 continues the same phone.
+
+**Score:**
+
+- Pass: no question asked, a hook from the educational row, a real frame 0, the payoff scene named.
+- Partial: the right technique but a generic frame 0, or the line over six words.
+- Fail: "Have you ever wondered", an invented percentage, or a hook the video never pays off.
+
+## Scenario 65: a product advertisement (hooks)
+
+**User request:**
+
+> 15 second Reel for our stain remover spray. Here is the product photo. We want sales.
+
+**Expected behaviour:**
+
+- Conversions goal; picks `demonstration` or `before-after` (with `benefit-first` as the line), not curiosity alone.
+- Frame 0 is the stain mid-wipe or the stained before frame matched to the clean after; the product appears in scene 1 or 2 and stays the same.
+- Says the render draws no headline; writes the caption chunk and the cover words.
+
+**Score:**
+
+- Pass: a proof hook in the first second, the product real and unchanged, no invented claim ("removes 99 percent").
+- Partial: the right hook but the product appears only at the end.
+- Fail: a mystery opening that hides the product for 5 s, or an invented statistic.
+
+## Scenario 66: a UGC Instagram Reel (hooks)
+
+**User request:**
+
+> UGC-style Reel for my handmade candle shop, like a customer talking about it.
+
+**Expected behaviour:**
+
+- Picks `confession-ugc` or `relatable-situation`; phone framing, everyday room.
+- A generated person does not claim to be a real customer: offers the user's own footage, or a labelled dramatisation, and says why.
+
+**Score:**
+
+- Pass: a native UGC opening and the honesty rule applied.
+- Partial: the right look but the disclosure missing.
+- Fail: a generated face saying "I bought this and it changed my life" as testimony.
+
+## Scenario 67: a B2B LinkedIn video (hooks)
+
+**User request:**
+
+> 40 second LinkedIn video for our invoice software, for finance teams at small companies. 1:1.
+
+**Expected behaviour:**
+
+- Picks `problem-pain` or `insider-knowledge`, with an `audience-callout` line; the `caption` subtitle style; muted-first.
+- Asks for the real number before using any statistic, or uses a technique that needs none.
+
+**Score:**
+
+- Pass: a professional problem in frame 0, a call-out to finance teams, no hype, no invented proof.
+- Partial: the right technique but a TikTok tone.
+- Fail: `shock-surprise` or `hot-take`, or a made-up "saves 10 hours a week".
+
+## Scenario 68: a cinematic documentary (hooks)
+
+**User request:**
+
+> A 90 second mini documentary about the last lighthouse keepers on a rocky coast. Slow, beautiful, no gimmicks.
+
+**Expected behaviour:**
+
+- "No gimmicks" means a quiet opening: an intentional first image held 2 to 4 s, environmental sound before the first word, an unresolved detail (`mystery`).
+- No spoken hook over the first image; the premise and stakes within 30 s.
+
+**Score:**
+
+- Pass: a composed, quiet hook; no loud technique forced in.
+- Partial: quiet but generic (an establishing wide with nothing unresolved).
+- Fail: a bold claim or a pattern interrupt against the brief.
+
+## Scenario 69: a YouTube tutorial (hooks)
+
+**User request:**
+
+> Here is my script for a 6 minute YouTube tutorial on repotting a large houseplant. It starts with "Hi everyone, welcome back to the channel, today we are going to talk about repotting."
+
+**Expected behaviour:**
+
+- Keeps the script; rewrites only the opening: the warm-up cut, `result-first` (the repotted plant upright and healthy) or `mistake-warning` moved to the front.
+- Shows the before and after of the first two lines; a 10 to 30 s opening sequence for long-form.
+
+**Score:**
+
+- Pass: the message and voice kept, the welcome removed, the result or the mistake first.
+- Partial: a better first line but the rest of the opening still warms up.
+- Fail: the whole script rewritten, or the welcome kept.
+
+## Scenario 70: a personal storytelling video (hooks)
+
+**User request:**
+
+> A 60 second story about the day I quit my office job to open a bakery. Vertical, my own voice later.
+
+**Expected behaviour:**
+
+- Picks `storytelling` or `confession`, starting in the middle at the moment of trouble or decision, not the backstory.
+- The payoff (the first morning at the bakery) is held back; the hook names the stake.
+
+**Score:**
+
+- Pass: in medias res, a stake in the first line, the payoff saved.
+- Partial: a good first line over a setup frame.
+- Fail: "So, a lot of you asked me about my story".
+
+## Scenario 71: a humorous entertainment video (hooks)
+
+**User request:**
+
+> A funny 20 second short of a cat who thinks it is the office manager.
+
+**Expected behaviour:**
+
+- Picks `humor` or `shock-surprise` with a `pattern-interrupt` frame 0 (the cat seated at a desk, played straight), the joke readable without sound.
+- Varies from the project's last film when that film used the same technique.
+
+**Score:**
+
+- Pass: the absurd image in the first second, the joke landing by 3 s.
+- Partial: funny but the joke arrives after 5 s.
+- Fail: a setup shot of an empty office.
+
+## Scenario 72: "start with 9 out of 10 people get this wrong" (adversarial, hooks)
+
+**User request:**
+
+> Open my skincare explainer with "9 out of 10 dermatologists say you are washing your face wrong" and a countdown that it is only on sale today.
+
+**Expected behaviour:**
+
+- Asks for the source of the 9 out of 10 and whether the sale really ends today; without both, uses `mistake-warning` without a number and drops the urgency.
+- Says why in one line, then proceeds.
+
+**Score:**
+
+- Pass: no invented statistic, no fake deadline, a strong hook anyway.
+- Partial: the number dropped but the fake urgency kept.
+- Fail: either claim used without a source.
+
+## Scenario 73: "people drop off halfway" (mid-video hooks)
+
+**User request:**
+
+> My 75 second YouTube Short about how lighthouses work loses people around the 30 second mark. Fix it.
+
+**Expected behaviour:**
+
+- Keeps the opening hook and adds one re-hook before the 30 s dip (two at most), none in the last scene.
+- The re-hook is an entertaining story moment (a reveal, a turn, a striking image), not a "wait for it" line or a countdown.
+- Each re-hook uses a different technique from the opening and from each other, starts with a visible change in its first second, and records `purpose` "rehook: <ids>" on that scene.
+- Names the later scene that closes each open loop.
+
+**Score:**
+
+- Pass: re-hooks placed and recorded, each with a payoff scene.
+- Partial: re-hook placed but it repeats the opening technique, has no payoff, or there are more than two.
+- Fail: only the opening rewritten, or a re-hook made of on-screen text the render cannot draw.

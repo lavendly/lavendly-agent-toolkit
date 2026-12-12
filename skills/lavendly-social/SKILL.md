@@ -41,7 +41,7 @@ post. This skill supplies the format decisions on top.
 |---|---|---|
 | 1 | `get_status`, `get_ledger` | Capabilities, voices, credits |
 | 2 | write | Platform card and format; intent card (type social, continuity flexible, discontinuous for montage formats) |
-| 3 | write | Three hook options from [references/hooks-library.md](references/hooks-library.md), each with its payoff; pick one; the muted-viewer test |
+| 3 | write | Three hook options from [references/hooks-library.md](references/hooks-library.md) (lavendly-hooks, when installed, chooses and writes the opening), each with its payoff; pick one; the muted-viewer test |
 | 4 | write | Script inside 2.5 words per second, spoken from 0.0 s; beat sheet with a change every 2 to 3 s ([references/retention.md](references/retention.md)) |
 | 5 | write | Shot list from the recipe; still-frame and motion prompts ([references/prompt-anchors.md](references/prompt-anchors.md), [references/phone-footage.md](references/phone-footage.md) for the native look) |
 | 6 | show | Hook, script, shot list (one line each), look, sound, model, credits; wait for "go" |

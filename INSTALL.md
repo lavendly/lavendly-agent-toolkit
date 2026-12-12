@@ -3,7 +3,7 @@
 The toolkit is two things an agent needs together:
 
 - **The Lavendly MCP** at `https://mcp.lavendly.ai/mcp`: the tools.
-- **Seventeen skills** in `skills/`: how to use the tools well.
+- **Eighteen skills** in `skills/`: how to use the tools well.
 
 | Skill | What it does |
 |---|---|
@@ -23,6 +23,7 @@ The toolkit is two things an agent needs together:
 | `lavendly-explainer` | Explainers, lessons, how-tos, documentaries, history, science, news explainers within policy, staff training; script first, one picture per idea, a library of visual metaphors. |
 | `lavendly-social` | TikTok, Reels and Shorts formats: hooks, POV, trends, talking heads, day in the life, listicles, storytime, commentary, clips from footage, loops, faceless channels; platform specs and retention. |
 | `lavendly-places` | Real estate, interiors, travel, hospitality, food and recipes, fashion lookbooks, sports, events, corporate films, renovations; real places open on real photos. |
+| `lavendly-hooks` | Video Hook Architect: the opening of any video; 37 hook techniques, chosen for the category, goal and platform, written into the first two scenes. |
 | `lavendly-series` | Episodic video: the series bible, episode formats, recurring cast and places, story so far kept on the platform, daily and weekly runs within a budget. |
 
 Sign-in: the hosted MCP signs you in with your Lavendly account the first
