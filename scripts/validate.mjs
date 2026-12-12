@@ -31,6 +31,8 @@ const TEXT_EXT = new Set(['.md', '.json', '.js', '.mjs', '.cjs', '.yml', '.yaml'
 
 // Source: the Lavendly MCP tool catalog (server/mcp.mjs, docs/mcp/tools-reference).
 const TOOLS = new Set([
+  // Direct group (lavendly/lavendlyai#921): the plan and the model list
+  'plan_video', 'list_models',
   'list_workflows', 'get_workflow', 'create_workflow', 'update_workflow', 'delete_workflow',
   'list_projects', 'create_project',
   'import_asset',
@@ -48,8 +50,6 @@ const TOOLS = new Set([
   'list_assets',
   // sequences: a named group of scenes on the canvas (shared/mcpCatalog.mjs)
   'list_sequences', 'create_sequence', 'update_sequence', 'delete_sequence',
-  // production planner, live since lavendly/lavendlyai#921 (shared/mcpCatalog.mjs)
-  'plan_video', 'list_models',
 ]);
 
 // Field names, response keys, phases and error codes the skills may backtick.
@@ -106,6 +106,9 @@ const FIELDS = new Set([
   'shot_warnings', 'no_light_named',
   // create_workflow shot field: start the shot from this picture (shared/mcpCatalog.mjs)
   'image_url',
+  // plan_video reply and the spend approval refusal (lavendly/lavendlyai#921,
+  // server/productionPlan.mjs)
+  'create_workflow_args', 'approval_required', 'budget_credits',
 ]);
 
 const failures = [];

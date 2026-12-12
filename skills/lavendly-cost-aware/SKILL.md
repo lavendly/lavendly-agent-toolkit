@@ -25,7 +25,7 @@ Pre-flight, before the first paid call.
 | 1 | `get_status` | provider readiness, voice and music config (it lists no video models) | Never claim or deny a capability from memory |
 | 2 | `get_ledger` | available credits, pending reservations | Available minus pending is the working balance |
 | 3 | `get_monthly_usage` | `fraction_used` | Above 0.85: refuse non-critical generation, report |
-| 4 | `estimate_cost` | `total`, `remaining`, `per_scene`, `sufficient` | Announce; ask above 30 percent of balance; refuse when `sufficient` is false |
+| 4 | `estimate_cost` | `total`, `remaining`, `per_scene`, `sufficient`, `approval` | Announce; ask when `approval` says so (a re-roll, 100 credits or more, 30 percent of balance); refuse when `sufficient` is false |
 
 Every run states its budget before spending: the user's cap, or in unattended
 mode the operator's cap from the brief. If unattended and no cap is given,
@@ -43,7 +43,9 @@ use 10 percent of the working balance and say so in the report.
    credits, balance after. Example: "Generate 3 scenes, <model>, 36 credits,
    104 left. Go ahead?"
 3. Above 30 percent of the working balance: wait for a yes. In unattended
-   mode there is no yes, so the cap is a hard stop.
+   mode there is no yes, so the cap is a hard stop. The server holds the
+   same line: a paid call without `max_credits` on such a spend is refused
+   with `approval_required` and charges nothing. Always pass `max_credits`.
 4. `sufficient` false or `insufficient_credits`: stop. Report needed versus
    available. Suggest fewer or shorter shots, a cheaper model, or a top-up.
    Never split a generate call to slip under the check.

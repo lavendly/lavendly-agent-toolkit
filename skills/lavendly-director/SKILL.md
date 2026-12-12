@@ -24,11 +24,11 @@ This skill gives the agent that judgment and the exact calls for Lavendly.
 - `get_status` once per session; never claim or deny a capability from memory.
 - `get_ledger`; every spend is measured against the available credits.
 - Never invent a tool, an argument or a model id. `get_schema` when in doubt.
-- Read the brief for: video type, goal, audience, platform, aspect,
-  duration, the hero (product or character), the feeling, what must be
-  shown, how it should end, the sound, assets the user already has. Ask one
-  question only when a missing answer changes the video. Otherwise decide
-  and say what you assumed in one line.
+- `plan_video` with the brief as the user wrote it (free): it reads the type,
+  format, beats, model and price and answers ask, confirm or go. Ask only
+  what it asks; otherwise decide and say what you assumed in one line. Also
+  read the brief for the hero (product or character), the feeling, what must
+  be shown, how it should end, the sound, assets the user already has.
 - Load the genre skill when installed (lavendly-ads, -cinematic, -music-video,
   -animation, -motion-design, -explainer, -social, -places, -series; with
   -models and -characters). This skill stays the process.
@@ -39,24 +39,24 @@ This skill gives the agent that judgment and the exact calls for Lavendly.
 
 | Step | Call | Purpose |
 |---|---|---|
-| 1 | `get_status`, `get_ledger` | Capabilities, credits |
+| 1 | `plan_video`, `get_status`, `get_ledger` | The plan and its decision (ask, confirm, go), capabilities, credits |
 | 2 | write | Intent card: type, objective, structure, must show, ending, sound, continuity mode, the hero's locked description ([references/video-types.md](references/video-types.md)) |
 | 3 | write | Sequence plan: shots of 4, 6 or 8 s grouped under 1 to 6 headings (place and time), as many shots as the length needs (a 60 s video is about 10), each with purpose, action and outcome, what it takes from the previous shot and hands to the next, plus the continuity ledger ([references/sequence-plan.md](references/sequence-plan.md)) |
 | 4 | write | Per shot: a still-frame prompt (the opening) and a motion prompt (the clip), in the structure from [references/prompt-anchors.md](references/prompt-anchors.md) |
 | 5 | show | The intent card, the shot list and the hero description to the user; wait for "go" |
 | 6 | `list_assets`, `import_asset` | The hero image and any style plate the user supplied: already in Lavendly, `list_assets` (show the name when more than one fits); a public URL, `import_asset`; use the returned url as is |
-| 7 | `create_workflow` | `shots: [{prompt, duration}]` in order, `aspect`, `videoModel`, `project_name` when named, `idempotency_key` |
+| 7 | `create_workflow` | The plan's `create_workflow_args` (skill, aspect, model, the plan itself, the hero as a reference) with your `shots: [{prompt, duration}]` in order, `project_name` when named, `idempotency_key` |
 | 8 | `set_scene_plan` | Collect, per scene in order, from the `create_workflow` reply (or `list_sequences` later): the group, the image node (`img_` prefix) and the clip node (`vid_` prefix); `get_workflow` only for a scene you will edit. Then store the plan, per clip node: `heading` (the plan's heading word for word), `present` (exactly who is seen), `hands_off`. A later session starts with `get_scene_plan` |
 | 9 | `update_workflow` | Set each image node's `prompt` to the still-frame prompt; add one reference node for the hero and wire it into every clip and every image node (see [references/mcp-calls.md](references/mcp-calls.md)) |
 | 10 | `set_clip_native_audio` | Per clip: `native` for scenes with on-screen sound or dialogue, `mix` under narration, `off` for a music edit |
 | 11 | `attach_track`, `get_workflow_audio` | Narration (one voice, captions via `subtitleStyle`) and one score (`ducking: true`), both with `"scope": "film"`, confirmed with `get_workflow_audio` to reach every clip (only if not, `update_workflow` edges to the missing clips); `fade_out_ms` on the music node |
-| 12 | `estimate_cost` | Announce in one line: shots, model by its display name, clip credits, opening image credits (a number), voice and music synthesis charged separately when attached, total, balance after; get approval |
+| 12 | `estimate_cost` | Announce in one line: shots, model by its display name, clip credits, opening image credits (a number), voice and music synthesis charged separately when attached, total, balance after; get approval. A paid call refused with `approval_required` charged nothing: ask, then call again with `max_credits` |
 | 13 | `generate_scene` | Scene by scene in order (`node_id`), so each scene can be checked before the next is paid for; `max_credits` is that scene's line of `per_scene` plus its opening image |
 | 14 | `get_generation_status`, `get_scene_frame` | Silent polling; a frame per scene as it lands; update the ledger from its last frame |
 | 15 | `quality_check`, `get_scene_frame` | On a long film read `list_sequences` first. Each scene (level A), then its cut (level B): `quality_check` with `previous_node_id`, `same_scene` (same heading) and `present`; report each finding with its why and fix, and open both boundary frames before paying for a re-roll on a high one |
 | 16 | `edit_clip`, `split_clip`, `move_clip` | On a long film read `list_sequences` first. The cut: trims, fades for a dip to black, order (clips play back to back), an overlap plus matching fades for a dissolve |
 | 17 | `create_render` | Free; `get_render` until done |
-| 18 | `quality_check`, `get_workflow_audio` | The whole video (level C) against the intent card, with its measured `loudness`; repair, render again, re-check; then deliver: link, length, what the viewer will see, any finding the user accepted; "captions requested" (ask the user to check), never "captions are on" |
+| 18 | `quality_check`, `get_workflow_audio` | The whole video (level C) against the intent card, with its measured `loudness`; repair, render again, re-check; deliver only when `delivery.ready` is true: link, length, what the viewer will see, any finding the user accepted; "captions requested" (ask the user to check), never "captions are on" |
 
 ## Decision rules
 
