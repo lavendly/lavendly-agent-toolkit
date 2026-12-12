@@ -34,6 +34,8 @@ export function checkFilm(brief, run, workflow) {
   if (brief.hook) {
     out.hook_recorded = /^hook:/i.test(purpose);
     if (brief.hook_any?.length) out.hook_fits = brief.hook_any.some((id) => purpose.includes(id));
+    // Films over 20 s get a mid-video re-hook (lavendly-hooks), never in the last scene.
+    if (brief.seconds > 20) out.rehook_placed = s.slice(1, -1).some((x) => /^rehook:/i.test(String(x.clip?.data?.purpose || '')));
   }
   return out;
 }

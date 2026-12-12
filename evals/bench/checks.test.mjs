@@ -10,22 +10,28 @@ const clip = (id, x, purpose, action) => ({
 const group = (id, x, name, member) => ({ id, type: 'group', position: { x: x - 24, y: 28 }, data: { name, memberIds: [member] } });
 
 const film = {
-  duration: 12,
+  duration: 30,
   project: { name: 'Kitchen science' },
   nodes: [
-    group('g1', 760, '02 Glass', 'v1'), clip('v1', 760, 'bridge: second crack', 'A second cube cracks.'),
+    group('g1', 760, '02 Glass', 'v1'), clip('v1', 760, 'rehook: cliffhanger, paid off in 03', 'A second cube cracks.'),
     group('g0', 0, '01 Hook', 'v0'), clip('v0', 0, 'hook: curiosity-gap + pattern-interrupt', 'A cube splits.'),
+    group('g2', 1520, '03 Payoff', 'v2'), clip('v2', 1520, 'payoff', 'The glass is clear.'),
   ],
 };
-const brief = { seconds: 12, hook: true, hook_any: ['curiosity-gap', 'mistake-warning'] };
+const brief = { seconds: 30, hook: true, hook_any: ['curiosity-gap', 'mistake-warning'] };
 const run = { workflowIds: ['wf_a'], mcpCalls: { estimate_cost: 1 } };
 
-assert.deepEqual(scenes(film).map((s) => s.name), ['01 Hook', '02 Glass'], 'scenes sort by canvas x');
+assert.deepEqual(scenes(film).map((s) => s.name), ['01 Hook', '02 Glass', '03 Payoff'], 'scenes sort by canvas x');
 assert.ok(Object.values(checkFilm(brief, run, film)).every(Boolean), 'a good film passes every check');
 
 const camFirst = structuredClone(film);
 camFirst.nodes[1].data.direction.action = '';
 assert.equal(checkFilm(brief, run, camFirst).every_scene_has_action, false, 'a dropped action fails');
+
+const noRehook = structuredClone(film);
+noRehook.nodes[1].data.purpose = 'bridge: second crack';
+assert.equal(checkFilm(brief, run, noRehook).rehook_placed, false, 'a 30 s film without a re-hook fails');
+assert.equal('rehook_placed' in checkFilm({ ...brief, seconds: 15 }, run, film), false, 'short films are not asked for one');
 
 const mcp = { ...film, project: { name: 'MCP' } };
 assert.equal(checkFilm(brief, run, mcp).named_project, false, 'the catch-all project fails');
